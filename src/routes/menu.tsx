@@ -74,7 +74,7 @@ function Menu() {
 function ProductCard({ p, toppings }: { p: Product; toppings: Product[] }) {
   const { add } = useCart();
   const sized = p.price == null;
-  const [size, setSize] = useState<"mini" | "full">("mini");
+  const [size, setSize] = useState<"mini" | "full">("full");
   const [qty, setQty] = useState(1);
   const [sel, setSel] = useState<string[]>([]);
   const unit = sized ? (size === "mini" ? p.price_mini! : p.price_full!) : p.price!;
