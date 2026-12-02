@@ -1,3 +1,7 @@
+# Menu size defaults
+- [x] Keep Mini and Full available and select Full by default for all nine size-based products; preserve saved prices and historical orders.
+- [x] Verify Full/Mini selection, add-to-cart price, and checkout display; 38 tests pass. Live preview added Basic Brownie Full at ₹140 and reached the checkout sign-in gate.
+
 # Phase 2 delivery charges
 - [x] Inspect checkout, saved-address coordinates, settings, and order calculation structure.
 - [x] Obtain and configure the owner's exact shop delivery coordinates.
