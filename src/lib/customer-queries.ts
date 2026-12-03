@@ -25,9 +25,40 @@ export const customerDataQuery = (userId: string) => queryOptions({
 export const customerOrdersQuery = (userId: string) => queryOptions({
   queryKey: ["customer-orders", userId],
   staleTime: 30_000,
+  refetchOnMount: "always",
   queryFn: async () => {
     const { data, error } = await supabase.from("orders").select("*, order_items(*)").eq("customer_id", userId).order("created_at", { ascending: false });
     if (error) throw error;
     return data ?? [];
   },
 });
+
+export function subscribeToCustomerOrderUpdates(userId: string, refresh: () => unknown) {
+  let realtimeConnected = false;
+  let hasConnectedBefore = false;
+  const channel = supabase.channel(`customer-orders-${userId}-${Math.random().toString(36).slice(2)}`)
+    .on("postgres_changes", {
+      event: "UPDATE",
+      schema: "public",
+      table: "orders",
+      filter: `customer_id=eq.${userId}`,
+    }, () => { void refresh(); })
+    .subscribe((status) => {
+      if (status === "SUBSCRIBED") {
+        realtimeConnected = true;
+        if (hasConnectedBefore) void refresh();
+        hasConnectedBefore = true;
+      } else {
+        realtimeConnected = false;
+      }
+    });
+
+  const fallback = globalThis.setInterval(() => {
+    if (!realtimeConnected) void refresh();
+  }, 30_000);
+
+  return () => {
+    globalThis.clearInterval(fallback);
+    void supabase.removeChannel(channel);
+  };
+}

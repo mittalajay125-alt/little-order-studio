@@ -40,3 +40,44 @@ export const ORDER_STATUSES = [
   ["completed", "Completed"],
   ["cancelled", "Cancelled"],
 ] as const;
+
+export type OrderTrackingStep = { status: string; label: string };
+
+const PICKUP_TRACKING_STEPS: OrderTrackingStep[] = [
+  { status: "new", label: "Order Received" },
+  { status: "accepted", label: "Confirmed" },
+  { status: "preparing", label: "Preparing" },
+  { status: "ready", label: "Ready for Pickup" },
+  { status: "completed", label: "Completed" },
+];
+
+const DELIVERY_TRACKING_STEPS: OrderTrackingStep[] = [
+  { status: "new", label: "Order Received" },
+  { status: "accepted", label: "Confirmed" },
+  { status: "preparing", label: "Preparing" },
+  { status: "out_for_delivery", label: "Out for Delivery" },
+  { status: "completed", label: "Delivered" },
+];
+
+const ORDER_STATUS_LABELS: Record<string, string> = {
+  new: "Order Received",
+  accepted: "Confirmed",
+  preparing: "Preparing",
+  ready: "Ready for Pickup",
+  out_for_delivery: "Out for Delivery",
+  completed: "Completed",
+  cancelled: "Cancelled",
+};
+
+export function getOrderTrackingTimeline(fulfillment: string, status: string) {
+  const isDelivery = fulfillment === "delivery";
+  const baseSteps = isDelivery ? DELIVERY_TRACKING_STEPS : PICKUP_TRACKING_STEPS;
+  const cancelled = status === "cancelled";
+  const steps = cancelled ? [...baseSteps, { status: "cancelled", label: "Cancelled" }] : [...baseSteps];
+  const currentIndex = cancelled ? steps.length - 1 : steps.findIndex((step) => step.status === status);
+  const statusLabel = status === "completed" && isDelivery
+    ? "Delivered"
+    : ORDER_STATUS_LABELS[status] ?? status.replaceAll("_", " ");
+
+  return { steps, currentIndex, statusLabel, cancelled };
+}

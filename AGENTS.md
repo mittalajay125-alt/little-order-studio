@@ -13,7 +13,7 @@
 - Delivery pricing is derived in SQL from configured shop coordinates and an owned saved address; the client-safe delivery module mirrors the distance/tier rules for previews only, and orders snapshot the computed distance. The legacy order signature cannot bypass saved-address validation.
 - Admin access is checked via `public.user_roles` + `has_role()`; the first account to sign up is auto-granted admin by a trigger on auth.users.
 - Customer checkout calls `place_customer_order`, which delegates price calculation and order insertion to `place_order`; authenticated ownership and immutable address snapshots are derived in SQL, not from browser identity or totals.
-- Customer query keys include user IDs and reads explicitly filter ownership; RLS remains authoritative and sign-out clears query caches to prevent cross-account data reuse.
+- Customer queries and order-update subscriptions include user IDs and filter customer-owned rows; RLS remains authoritative, sign-out clears query caches, and order polling runs only while Realtime is disconnected.
 - Location lookup uses browser geolocation only from the address action and a no-key OpenStreetMap reverse lookup with editable manual fallback; never send account credentials to the geocoding origin.
 - Customer email callbacks preserve only allowlisted account/checkout destinations and revalidate the session with Auth before navigating; never treat an email-link click alone as authentication.
 - CustomerSessionProvider owns the shared auth listener and defers identity invalidation outside the auth callback; the customer email callback owns its sign-in transition to avoid restarting verification. Keep the managed protected-route gate intact.
