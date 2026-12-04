@@ -2,8 +2,12 @@
 - [x] Keep Mini and Full available and select Full by default for all nine size-based products; preserve saved prices and historical orders.
 - [x] Verify Full/Mini selection, add-to-cart price, and checkout display; 38 tests pass. Live preview added Basic Brownie Full at ₹140 and reached the checkout sign-in gate.
 
+# Settings privacy finding
+- [ ] Restrict public access to settings phone numbers; waiting for the user's choice about hiding public phone and WhatsApp links.
+
 # Customer order tracking
-- [ ] Review the uploaded customer order tracking brief and implement its requested scope.
+- [x] Reuse the existing customer account, orders, items, status values, and admin updates; show order details and pickup/delivery timelines.
+- [x] Add owner-filtered live status refresh with a periodic fallback; 42 tests pass and the signed-in page displayed an order timeline without browser errors.
 
 # Phase 2 delivery charges
 - [x] Inspect checkout, saved-address coordinates, settings, and order calculation structure.
