@@ -20,3 +20,4 @@
 - Customer queries briefly reuse owner-keyed data and create missing profiles with insert-only conflict handling; repeat login must not overwrite saved profile fields.
 - Cart persistence writes only after storage restoration completes, so full-page authentication and refresh cannot overwrite saved items with the initial empty state.
 - Customer sign-in uses cross-device email approval: the server holds the PKCE verifier in private customer_login_requests (service-role only); the email-link page only records the one-time code, and only the original browser (matching hashed browser key) atomically claims it and receives the session from a server-side exchange. Standard magiclink/signup hash sessions stay blocked; recovery links allowed.
+- Public shop configuration is exposed through a fixed allowlisted database function; direct settings-table reads are admin-only so customer-facing pages cannot retrieve unrelated configuration fields.

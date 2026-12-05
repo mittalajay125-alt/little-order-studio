@@ -3,7 +3,7 @@
 - [x] Verify Full/Mini selection, add-to-cart price, and checkout display; 38 tests pass. Live preview added Basic Brownie Full at ₹140 and reached the checkout sign-in gate.
 
 # Settings privacy finding
-- [ ] Restrict public access to settings phone numbers; waiting for the user's choice about hiding public phone and WhatsApp links.
+- [x] Replace broad settings-table reads with a fixed allowlisted public configuration function; keep admin-only direct reads and preserve public contact links.
 
 # Customer order tracking
 - [x] Reuse the existing customer account, orders, items, status values, and admin updates; show order details and pickup/delivery timelines.

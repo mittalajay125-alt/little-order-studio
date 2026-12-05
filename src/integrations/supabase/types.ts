@@ -32,6 +32,7 @@ export type Database = {
           street: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           area: string
           city: string
@@ -80,6 +81,7 @@ export type Database = {
           status: string
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           auth_code?: string | null
           browser_hash: string
@@ -112,10 +114,11 @@ export type Database = {
           product_name: string
           quantity: number
           size: string | null
-          toppings: Json
+          toppings: NonNullable<Json>
           toppings_price: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           line_total: number
@@ -123,7 +126,7 @@ export type Database = {
           product_name: string
           quantity: number
           size?: string | null
-          toppings?: Json
+          toppings?: NonNullable<Json>
           toppings_price?: number
           unit_price: number
         }
@@ -134,7 +137,7 @@ export type Database = {
           product_name?: string
           quantity?: number
           size?: string | null
-          toppings?: Json
+          toppings?: NonNullable<Json>
           toppings_price?: number
           unit_price?: number
         }
@@ -168,6 +171,7 @@ export type Database = {
           subtotal: number
           total: number
         }
+        ComputedFields: never
         Insert: {
           address_snapshot?: Json | null
           created_at?: string
@@ -221,6 +225,7 @@ export type Database = {
           price_mini: number | null
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           category: string
@@ -255,6 +260,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           default_address_id?: string | null
           full_name?: string
@@ -292,6 +298,7 @@ export type Database = {
           stall_address: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contact_phone?: string
           contact_whatsapp?: string
@@ -324,6 +331,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -345,6 +353,18 @@ export type Database = {
       delivery_distance_km: {
         Args: { lat1: number; lat2: number; lon1: number; lon2: number }
         Returns: number
+      }
+      get_public_shop_settings: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          contact_phone: string
+          contact_whatsapp: string
+          delivery_enabled: boolean
+          instagram: string
+          shop_latitude: number
+          shop_longitude: number
+          stall_address: string
+        }[]
       }
       has_role: {
         Args: {

@@ -1,6 +1,23 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
+export type PublicShopSettings = {
+  delivery_enabled: boolean;
+  contact_phone: string;
+  contact_whatsapp: string;
+  stall_address: string;
+  instagram: string;
+  shop_latitude: number | null;
+  shop_longitude: number | null;
+};
+
+const publicSettingsClient = supabase as unknown as {
+  rpc: (functionName: string) => PromiseLike<{
+    data: PublicShopSettings[] | null;
+    error: { message: string } | null;
+  }>;
+};
+
 export type Product = {
   id: string;
   category: string;
@@ -24,6 +41,17 @@ export const productsQuery = queryOptions({
 
 export const settingsQuery = queryOptions({
   queryKey: ["settings"],
+  queryFn: async () => {
+    const { data, error } = await publicSettingsClient.rpc("get_public_shop_settings");
+    if (error) throw new Error(error.message);
+    const settings = data?.[0];
+    if (!settings) throw new Error("Public shop settings are unavailable");
+    return settings;
+  },
+});
+
+export const adminSettingsQuery = queryOptions({
+  queryKey: ["admin-settings"],
   queryFn: async () => {
     const { data, error } = await supabase.from("settings").select("*").eq("id", 1).single();
     if (error) throw error;

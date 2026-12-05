@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { RefreshCw, LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { ORDER_STATUSES, productsQuery, settingsQuery, type Product } from "@/lib/shop";
+import { ORDER_STATUSES, adminSettingsQuery, productsQuery, type Product } from "@/lib/shop";
 import { inr } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
 
@@ -207,7 +207,7 @@ function Products() {
 
 function Settings() {
   const qc = useQueryClient();
-  const { data } = useQuery(settingsQuery);
+  const { data } = useQuery(adminSettingsQuery);
   const [form, setForm] = useState<Tables<"settings"> | null>(null);
   useEffect(() => { if (data && !form) setForm({ ...data }); }, [data]);
   if (!form) return <p>Loading…</p>;
@@ -226,7 +226,10 @@ function Settings() {
     }).eq("id", 1);
     if (error) { toast.error(error.message); return; }
     toast.success("Settings saved");
-    qc.invalidateQueries({ queryKey: ["settings"] });
+    await Promise.all([
+      qc.invalidateQueries({ queryKey: ["settings"] }),
+      qc.invalidateQueries({ queryKey: ["admin-settings"] }),
+    ]);
   }
   const f = "w-full rounded-xl border bg-card px-4 py-2.5";
   const set = (k: keyof Tables<"settings">) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [k]: e.target.value } as Tables<"settings">);
