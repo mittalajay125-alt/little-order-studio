@@ -1,3 +1,9 @@
+# WhatsApp order notifications and brand update
+- [ ] Update public-facing brand text from Chocolate-n-More to Chocolates-n-More without changing order history.
+- [ ] Connect the official WhatsApp Business sender and configure required approved templates.
+- [ ] Add per-order customer consent, once-only notifications, delivery outcomes, and QR payment messaging.
+- [ ] Verify new-order alerts and accepted/status updates; do not publish automatically.
+
 # Menu size defaults
 - [x] Keep Mini and Full available and select Full by default for all nine size-based products; preserve saved prices and historical orders.
 - [x] Verify Full/Mini selection, add-to-cart price, and checkout display; 38 tests pass. Live preview added Basic Brownie Full at ₹140 and reached the checkout sign-in gate.
